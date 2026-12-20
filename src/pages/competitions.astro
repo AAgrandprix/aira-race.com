@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import landing from '../data/landing.json';
+import StoppedNotice from '../components/StoppedNotice.astro';
+import { CONTESTS_STOPPED } from '../data/siteStatus';
 
 interface Competition {
   ID: string;
@@ -43,7 +45,7 @@ const statusStyle: Record<string, { label: string; badge: string }> = {
 };
 
 function getStatus(raw: string) {
-  const key = raw?.trim() ?? '';
+  const key = CONTESTS_STOPPED ? 'Closed' : (raw?.trim() ?? '');
   return statusStyle[key] ?? { label: key || 'TBD', badge: 'bg-zinc-100 text-zinc-500 border border-zinc-200' };
 }
 
@@ -57,7 +59,7 @@ function formatDate(raw: string | undefined): string {
 
 <Layout
   title="Competitions | aira"
-  description="Compete in official aira races. Test your algorithm, climb the leaderboard, and win prizes."
+  description="Archive of the official aira races. aira competitions have ended."
   canonicalUrl={landing.site.url + '/competitions'}
   ogImage={landing.site.ogImage}
   siteName={landing.site.name}
@@ -79,7 +81,7 @@ function formatDate(raw: string | undefined): string {
           Competitions
         </h1>
         <p class="mt-6 text-lg text-arena-muted max-w-xl mx-auto">
-          Official aira races. Submit your algorithm, beat the leaderboard, and earn prize money.
+          Archive of the official aira races. Competitions have ended.
         </p>
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
@@ -100,6 +102,8 @@ function formatDate(raw: string | undefined): string {
 
     <!-- Competitions list -->
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+
+      {CONTESTS_STOPPED && <StoppedNotice class="max-w-3xl mx-auto mb-10" />}
 
       {fetchError ? (
         <!-- Error state -->

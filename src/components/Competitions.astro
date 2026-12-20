@@ -1,4 +1,7 @@
 ---
+import StoppedNotice from './StoppedNotice.astro';
+import { CONTESTS_STOPPED } from '../data/siteStatus';
+
 interface Competition {
   ID: string;
   Title: string;
@@ -44,7 +47,7 @@ const statusStyle: Record<string, { label: string; badge: string }> = {
 };
 
 function getStatus(raw: string) {
-  const key = raw?.trim() ?? '';
+  const key = CONTESTS_STOPPED ? 'Closed' : (raw?.trim() ?? '');
   return statusStyle[key] ?? { label: key || 'TBD', badge: 'bg-zinc-100 text-zinc-500 border border-zinc-200' };
 }
 
@@ -60,8 +63,10 @@ function formatDate(raw: string | undefined): string {
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="text-center">
       <h2 class="text-3xl font-light tracking-tight text-arena-ink sm:text-4xl">{title}</h2>
-      <p class="mt-4 text-lg leading-8 text-arena-muted">{description}</p>
+      <p class="mt-4 text-lg leading-8 text-arena-muted">{CONTESTS_STOPPED ? 'Archive of the official aira races.' : description}</p>
     </div>
+
+    {CONTESTS_STOPPED && <StoppedNotice class="max-w-3xl mx-auto mt-8" />}
 
     <div class="mt-12">
       {fetchError ? (

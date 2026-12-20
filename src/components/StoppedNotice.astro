@@ -1,0 +1,16 @@
+---
+// Notice shown while CONTESTS_STOPPED is true (see src/data/siteStatus.ts).
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div class={`bg-zinc-50 border border-zinc-300 rounded-xl px-5 py-4 text-left ${className}`}>
+  <p class="text-sm font-semibold text-zinc-800 mb-1">aira competitions have ended</p>
+  <p class="text-sm text-zinc-700 leading-relaxed">
+    aira no longer runs robot competitions. No new races are planned, and registration,
+    submissions and prizes are closed. This site and the past leaderboards stay online
+    as an archive. Thank you to everyone who gave it a try.
+  </p>
+</div>

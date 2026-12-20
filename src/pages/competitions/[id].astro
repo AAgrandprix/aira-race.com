@@ -5,6 +5,8 @@ import Footer from '../../components/Footer.astro';
 import JoinButton from '../../components/JoinButton.jsx';
 import LeaderboardTable from '../../components/LeaderboardTable.jsx';
 import landing from '../../data/landing.json';
+import StoppedNotice from '../../components/StoppedNotice.astro';
+import { CONTESTS_STOPPED } from '../../data/siteStatus';
 
 // Load all competition MD files
 const compDocs = import.meta.glob('../../content/competitions/*.md');
@@ -51,7 +53,7 @@ const statusStyle: Record<string, { label: string; badge: string }> = {
   'Ended':       { label: 'Ended',       badge: 'bg-zinc-100 text-zinc-500 border border-zinc-200' },
 };
 function getStatus(raw: string) {
-  const key = raw?.trim() ?? '';
+  const key = CONTESTS_STOPPED ? 'Closed' : (raw?.trim() ?? '');
   return statusStyle[key] ?? { label: key || 'TBD', badge: 'bg-zinc-100 text-zinc-500 border border-zinc-200' };
 }
 function formatDate(raw: string | undefined): string {
@@ -63,8 +65,8 @@ function formatDate(raw: string | undefined): string {
 
 const st = getStatus(comp.Status);
 const statusKey = (comp.Status ?? '').trim();
-const isJoinable = statusKey === 'Active' || statusKey === 'Upcoming' || statusKey === 'Late Submit';
-const isLateSubmit = statusKey === 'Late Submit';
+const isJoinable = !CONTESTS_STOPPED && (statusKey === 'Active' || statusKey === 'Upcoming' || statusKey === 'Late Submit');
+const isLateSubmit = !CONTESTS_STOPPED && statusKey === 'Late Submit';
 const pageTitle = `${comp.Title || 'Competition'} | aira`;
 
 // Try to load the matching MD file for this competition
@@ -128,6 +130,8 @@ const CompContent = docLoader ? (await docLoader() as any).Content : null;
 
         <!-- Left: main content -->
         <div class="lg:col-span-2 space-y-10">
+
+          {CONTESTS_STOPPED && <StoppedNotice />}
 
           <!-- Late Submit notice -->
           {isLateSubmit && (
